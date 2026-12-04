@@ -240,7 +240,8 @@ const DEMO = {
 };
 
 /* Stamp display order (the `sort` column) from array position. The collection
-   grids feature the first item in each category, so order is significant. */
+   grids feature the first item in each category (except Townscapes), so order
+   is significant. */
 DEMO.products.forEach((p, i) => { p.sort = i; });
 
 /* Seed localStorage for the offline build. Reseeds when `version` bumps, so

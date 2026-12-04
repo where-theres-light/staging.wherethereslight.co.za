@@ -120,7 +120,9 @@ function renderCollection(cat, mountId){
   }
   mount.className='gallery';
   mount.innerHTML=items.map((p,i)=>{
-    const feature = i===0 ? ' feature':'';
+    // The first piece spans both columns, except on Townscapes: its images
+    // are small thumbnails that look soft when blown up to full width.
+    const feature = i===0 && p.cat!=='townscapes' ? ' feature':'';
     const pricing = `<div class="from">from ${ZAR(p.fromPrint)}</div>` + (p.original.status==='sold'
       ? '<span class="sold">Original sold</span>'
       : `<div class="amt">${ZAR(p.original.price)}</div>`);
