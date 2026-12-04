@@ -40,7 +40,7 @@
  * ========================================================================== */
 
 const DEMO = {
-  version: 3,
+  version: 4,
 
   /* Collection-page metadata. Gift tags also carry set-pricing `tiers`. */
   categories: {
@@ -146,6 +146,54 @@ const DEMO = {
       size: '412 × 297 mm', orientation: 'landscape',
       image: 'assets/stellenbosch-small.jpg', imageLarge: null,
       blurb: 'The oak-lined town of gables and the old church tower, cradled below the mountains in a hedge of hand-inked blooms.',
+      price: 360, originalPrice: 1300, originalStatus: 'available'
+    },
+    {
+      id: 'boston2', category: 'townscapes', title: 'Boston II',
+      place: 'Bellville, Cape Town', year: 2026,
+      size: '412 × 297 mm', orientation: 'landscape',
+      image: 'assets/boston2-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 360, originalPrice: 1300, originalStatus: 'available'
+    },
+    {
+      id: 'leipoldtville', category: 'townscapes', title: 'Leipoldtville',
+      place: 'West Coast, Western Cape', year: 2026,
+      size: '412 × 297 mm', orientation: 'landscape',
+      image: 'assets/leipoldtville-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 360, originalPrice: 1300, originalStatus: 'available'
+    },
+    {
+      id: 'paarl', category: 'townscapes', title: 'Paarl',
+      place: 'Cape Winelands, Western Cape', year: 2026,
+      size: '412 × 297 mm', orientation: 'landscape',
+      image: 'assets/paarl-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 360, originalPrice: 1300, originalStatus: 'available'
+    },
+    {
+      id: 'oudtshoorn', category: 'townscapes', title: 'Oudtshoorn',
+      place: 'Klein Karoo, Western Cape', year: 2026,
+      size: '412 × 297 mm', orientation: 'landscape',
+      image: 'assets/oudtshoorn-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 360, originalPrice: 1300, originalStatus: 'available'
+    },
+    {
+      id: 'langebaan', category: 'townscapes', title: 'Langebaan',
+      place: 'West Coast, Western Cape', year: 2026,
+      size: '412 × 297 mm', orientation: 'landscape',
+      image: 'assets/langebaan-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 360, originalPrice: 1300, originalStatus: 'available'
+    },
+    {
+      id: 'plettenbergbaai', category: 'townscapes', title: 'Plettenberg Bay',
+      place: 'Garden Route, Western Cape', year: 2026,
+      size: '412 × 297 mm', orientation: 'landscape',
+      image: 'assets/plettenbergbaai-small.jpg', imageLarge: null,
+      blurb: null,
       price: 360, originalPrice: 1300, originalStatus: 'available'
     },
 
