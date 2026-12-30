@@ -287,7 +287,7 @@ withCatalog(()=>{
   const optsEl=document.getElementById('opts');
   const EDS = [
     ...(piece.printPrice!=null
-      ? [{key:'print', name:'Fine-art print', sub:`Unframed · ${piece.size||''}${piece.printPrice===170?' · excl. shipping':''}`, price:piece.printPrice}]
+      ? [{key:'print', name:'Fine-art print', sub:`Unframed${piece.size?' · '+piece.size:''}${piece.printPrice===170?' · excl. shipping':''}`, price:piece.printPrice}]
       : []),
     ...(piece.original.status ? [{key:'orig', name: piece.cat==='amelias' ? 'Original illustration' : 'Original artwork', sub: piece.cat==='grasse' ? 'One of a kind' : 'Unframed · one of a kind', price:piece.original.price}] : [])
   ];

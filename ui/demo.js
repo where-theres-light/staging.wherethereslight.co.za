@@ -18,7 +18,7 @@
  *
  *   • townscape   → 'print' (price) + 'orig' (originalPrice / originalStatus)
  *   • miniature   → 'print' (price) + 'orig' (original often sold)
- *   • grasse      → 'orig' when priced; no price at all = price on request
+ *   • grasse      → 'print' (price) + 'orig'; no price at all = price on request
  *   • gift tag    → 'single' (price)            (sets are category tiers)
  *
  *   product fields
@@ -41,7 +41,7 @@
  * ========================================================================== */
 
 const DEMO = {
-  version: 5,
+  version: 6,
 
   /* Collection-page metadata. Gift tags also carry set-pricing `tiers`. */
   categories: {
@@ -244,7 +244,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-matthew-6-30-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-bamboo-2', category: 'grasse', title: 'Bamboo II',
@@ -252,7 +252,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-bamboo-2-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
       id: 'grasse-bamboo-1', category: 'grasse', title: 'Bamboo I',
@@ -260,7 +260,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-bamboo-1-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
       id: 'grasse-bamboo-3', category: 'grasse', title: 'Bamboo III',
@@ -268,7 +268,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-bamboo-3-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
       id: 'grasse-pennisetum', category: 'grasse', title: 'Pennisetum Macrourum',
@@ -276,7 +276,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-pennisetum-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-brown-rhodes', category: 'grasse', title: 'Brown Rhodes Grass',
@@ -284,7 +284,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-brown-rhodes-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-eragrostis', category: 'grasse', title: 'Eragrostis Racemosa',
@@ -292,7 +292,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-eragrostis-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-barley', category: 'grasse', title: 'Barley',
@@ -300,7 +300,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-barley-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-sugar-cane', category: 'grasse', title: 'Sugar Cane',
@@ -308,7 +308,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-sugar-cane-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-bunny-tails', category: 'grasse', title: 'Bunny Tails',
@@ -316,7 +316,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-bunny-tails-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-bunny-tails-2', category: 'grasse', title: 'Bunny Tails II',
@@ -324,7 +324,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-bunny-tails-2-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-jobs-tears', category: 'grasse', title: "Job's Tears",
@@ -332,7 +332,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-jobs-tears-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-boat-thatching', category: 'grasse', title: 'Boat Thatching Grass',
@@ -340,7 +340,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-boat-thatching-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-parkie-gras', category: 'grasse', title: 'Parkie Gras',
@@ -348,7 +348,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-parkie-gras-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-after-the-storm', category: 'grasse', title: 'After the Storm',
@@ -356,7 +356,7 @@ const DEMO = {
       size: null, orientation: 'landscape',
       image: 'assets/grasse-after-the-storm-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-untitled-1', category: 'grasse', title: 'Untitled I',
@@ -364,7 +364,7 @@ const DEMO = {
       size: null, orientation: 'landscape',
       image: 'assets/grasse-untitled-1-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
       id: 'grasse-untitled-2', category: 'grasse', title: 'Untitled II',
@@ -372,7 +372,7 @@ const DEMO = {
       size: null, orientation: 'landscape',
       image: 'assets/grasse-untitled-2-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
       id: 'grasse-untitled-3', category: 'grasse', title: 'Untitled III',
@@ -380,7 +380,7 @@ const DEMO = {
       size: null, orientation: 'landscape',
       image: 'assets/grasse-untitled-3-small.jpg', imageLarge: null,
       blurb: null,
-      price: null, originalPrice: null, originalStatus: null
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
 
     /* ── Gift tags (designs; sets are priced via categories.gifttags.tiers) ── */
