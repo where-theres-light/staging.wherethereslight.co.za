@@ -289,7 +289,7 @@ withCatalog(()=>{
     ...(piece.printPrice!=null
       ? [{key:'print', name:'Fine-art print', sub:`Unframed${piece.size?' · '+piece.size:''}${piece.printPrice===170?' · excl. shipping':''}`, price:piece.printPrice}]
       : []),
-    ...(piece.original.status ? [{key:'orig', name: piece.cat==='amelias' ? 'Original illustration' : 'Original artwork', sub: piece.cat==='grasse' ? 'One of a kind' : 'Unframed · one of a kind', price:piece.original.price}] : [])
+    ...(piece.original.status ? [{key:'orig', name: piece.cat==='amelias' ? 'Original illustration' : 'Original artwork', sub:'Unframed · one of a kind', price:piece.original.price}] : [])
   ];
   const opts=EDS.filter(e=>e.price!=null||piece.original.status==='sold').map(e=>{
     const isOrig=e.key==='orig';
