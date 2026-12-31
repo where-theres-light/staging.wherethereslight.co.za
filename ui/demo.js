@@ -41,7 +41,7 @@
  * ========================================================================== */
 
 const DEMO = {
-  version: 6,
+  version: 7,
 
   /* Collection-page metadata. Gift tags also carry set-pricing `tiers`. */
   categories: {
@@ -268,7 +268,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-bamboo-3-small.jpg', imageLarge: null,
       blurb: null,
-      price: 190, originalPrice: 800, originalStatus: 'sold'
+      price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
       id: 'grasse-pennisetum', category: 'grasse', title: 'Pennisetum Macrourum',
@@ -348,7 +348,7 @@ const DEMO = {
       size: null, orientation: 'square',
       image: 'assets/grasse-parkie-gras-small.jpg', imageLarge: null,
       blurb: null,
-      price: 190, originalPrice: 800, originalStatus: 'available'
+      price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
       id: 'grasse-after-the-storm', category: 'grasse', title: 'After the Storm',
@@ -359,26 +359,26 @@ const DEMO = {
       price: 190, originalPrice: 800, originalStatus: 'available'
     },
     {
-      id: 'grasse-untitled-1', category: 'grasse', title: 'Untitled I',
+      id: 'grasse-avena-sativa', category: 'grasse', title: 'Avena Sativa',
       place: null, year: 2026,
       size: null, orientation: 'landscape',
-      image: 'assets/grasse-untitled-1-small.jpg', imageLarge: null,
+      image: 'assets/grasse-avena-sativa-small.jpg', imageLarge: null,
       blurb: null,
       price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
-      id: 'grasse-untitled-2', category: 'grasse', title: 'Untitled II',
+      id: 'grasse-tufted-hairgrass', category: 'grasse', title: 'Tufted Hairgrass',
       place: null, year: 2026,
       size: null, orientation: 'landscape',
-      image: 'assets/grasse-untitled-2-small.jpg', imageLarge: null,
+      image: 'assets/grasse-tufted-hairgrass-small.jpg', imageLarge: null,
       blurb: null,
       price: 190, originalPrice: 800, originalStatus: 'sold'
     },
     {
-      id: 'grasse-untitled-3', category: 'grasse', title: 'Untitled III',
+      id: 'grasse-cortaderia-selloana', category: 'grasse', title: 'Cortaderia Selloana',
       place: null, year: 2026,
       size: null, orientation: 'landscape',
-      image: 'assets/grasse-untitled-3-small.jpg', imageLarge: null,
+      image: 'assets/grasse-cortaderia-selloana-small.jpg', imageLarge: null,
       blurb: null,
       price: 190, originalPrice: 800, originalStatus: 'sold'
     },
