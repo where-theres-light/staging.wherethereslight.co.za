@@ -23,7 +23,7 @@ function toLegacyPiece(p) {
     orientation: p.orientation, cat: p.category, size: p.size,
     blurb: p.blurb,
     printPrice: p.price ?? null,
-    original: p.originalStatus ? { price: p.originalPrice ?? null, status: p.originalStatus } : { price: null, status: 'sold' },
+    original: p.originalStatus ? { price: p.originalPrice ?? null, status: p.originalStatus } : { price: null, status: null },   // no original on offer
     fromPrint: p.price ?? p.originalPrice ?? null
   };
 }
@@ -105,6 +105,18 @@ function withCatalog(fn){
 }
 document.addEventListener('catalog:updated', () => { for(const fn of _catalogRenders) fn(); });
 
+/* What differs per artwork collection: its page, and how its pieces are named
+   in alt text, headings and metadata. */
+const COLLECTIONS = {
+  townscapes: { name:'Townscapes', page:'townscapes.html', eyebrow:'Hand-drawn townscape',
+    alt: t => `${t} townscape — hand-drawn town art by Laurita le Roux` },
+  amelias: { name:"Amelia's House", page:'amelias-house.html', eyebrow:"Amelia's House · miniature interior",
+    alt: t => `${t} — miniature interior illustration by Laurita le Roux` },
+  grasse: { name:'Grasse van die Veld', page:'grasse-van-die-veld.html', eyebrow:'Grasse van die Veld',
+    alt: t => `${t} — pen drawing of wild grasses by Laurita le Roux` },
+};
+const collectionOf = p => COLLECTIONS[p.cat] || COLLECTIONS.townscapes;
+
 /* ---------- Collection grid renderer ---------- */
 function renderCollection(cat, mountId){
   const meta = CATEGORIES[cat] || {};
@@ -120,16 +132,16 @@ function renderCollection(cat, mountId){
   }
   mount.className='gallery';
   mount.innerHTML=items.map((p,i)=>{
-    // The first piece spans both columns, except on Townscapes: its images
-    // are small thumbnails that look soft when blown up to full width.
-    const feature = i===0 && p.cat!=='townscapes' ? ' feature':'';
-    const pricing = `<div class="from">from ${ZAR(p.fromPrint)}</div>` + (p.original.status==='sold'
-      ? '<span class="sold">Original sold</span>'
-      : `<div class="amt">${ZAR(p.original.price)}</div>`);
-    const alt = p.cat==='amelias'
-      ? `${p.title} — miniature interior illustration by Laurita le Roux`
-      : `${p.title} townscape — hand-drawn town art by Laurita le Roux`;
-    return `<figure class="piece${feature}"><a href="product.html?piece=${p.id}"><div class="mat"><div class="imgwrap"><img src="${p.img}" alt="${alt}" loading="lazy"></div></div><figcaption class="cap"><div><div class="ttl">${p.title}</div><div class="place">${p.place}</div></div><div class="pricing">${pricing}</div></figcaption></a></figure>`;
+    // The first piece spans both columns, except on Townscapes and Grasse: their
+    // images are small thumbnails that look soft when blown up to full width.
+    const feature = i===0 && p.cat!=='townscapes' && p.cat!=='grasse' ? ' feature':'';
+    const pricing = [
+      p.printPrice!=null ? `<div class="from">from ${ZAR(p.printPrice)}</div>` : '',
+      p.original.status==='sold' ? '<span class="sold">Original sold</span>'
+        : p.original.price!=null ? `<div class="amt">${ZAR(p.original.price)}</div>` : '',
+    ].join('') || '<div class="from">Price on request</div>';
+    const alt = collectionOf(p).alt(p.title);
+    return `<figure class="piece${feature}"><a href="product.html?piece=${p.id}"><div class="mat"><div class="imgwrap"><img src="${p.img}" alt="${alt}" loading="lazy"></div></div><figcaption class="cap"><div><div class="ttl">${p.title}</div><div class="place">${p.place||''}</div></div><div class="pricing">${pricing}</div></figcaption></a></figure>`;
   }).join('');
 }
 

@@ -13,7 +13,7 @@ MAP  := make/web.map
 # Deliberately omits the dynamic product template and the transactional
 # success/cancel pages — none is a standalone URL worth indexing.
 BASE          := https://wherethereslight.co.za
-SITEMAP_PAGES := index townscapes amelias-house gift-tags upcoming subscribe
+SITEMAP_PAGES := index townscapes amelias-house grasse-van-die-veld gift-tags upcoming subscribe
 
 .PHONY: dev stg prd stage clean c
 
@@ -56,6 +56,7 @@ stage: clean
 	$(call compose,$(SRC)/index.html,$(MAP),$(DIST)/index.html)
 	$(call compose,$(SRC)/product.html,$(MAP),$(DIST)/product.html)
 	$(call compose,$(SRC)/amelias-house.html,$(MAP),$(DIST)/amelias-house.html)
+	$(call compose,$(SRC)/grasse-van-die-veld.html,$(MAP),$(DIST)/grasse-van-die-veld.html)
 	$(call compose,$(SRC)/gift-tags.html,$(MAP),$(DIST)/gift-tags.html)
 	$(call compose,$(SRC)/townscapes.html,$(MAP),$(DIST)/townscapes.html)
 	$(call compose,$(SRC)/upcoming.html,$(MAP),$(DIST)/upcoming.html)

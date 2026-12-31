@@ -95,6 +95,7 @@
         <div class="submenu"><div class="submenu-inner">
           <a href="townscapes.html">Townscapes</a>
           <a href="amelias-house.html">Amelia's House</a>
+          <a href="grasse-van-die-veld.html">Grasse van die Veld</a>
           <a href="gift-tags.html">Gift Tags</a>
         </div></div>
       </div>
@@ -158,6 +159,7 @@
         <h4 style="font-size:1.1rem">Shop</h4>
         <a href="townscapes.html">Townscapes</a>
         <a href="amelias-house.html">Amelia's House</a>
+        <a href="grasse-van-die-veld.html">Grasse van die Veld</a>
         <a href="gift-tags.html">Gift Tags</a>
         <a href="index.html#ways">Originals &amp; Prints</a>
       </div>
@@ -208,12 +210,14 @@ const metaTag=(attr,name)=>headTag(`meta[${attr}="${name}"]`,()=>{
 });
 
 function describe(piece){
-  const amelias=piece.cat==='amelias';
+  const amelias=piece.cat==='amelias', grasse=piece.cat==='grasse', coll=collectionOf(piece);
   const title=amelias
     ? `${piece.title} — Miniature Interior Illustration | Where There's Light`
+    : grasse ? `${piece.title} — Pen Drawing, Grasse van die Veld | Where There's Light`
     : `${piece.title} Art — Hand-drawn Townscape Print & Original | Where There's Light`;
   const desc=piece.blurb || (amelias
     ? `${piece.title} — a miniature interior illustration from Amelia's House by Laurita le Roux.`
+    : grasse ? `${piece.title} — a pen drawing from Grasse van die Veld by Laurita le Roux.`
     : `${piece.title} townscape art — an original pen-and-ink drawing of ${piece.title}, ${piece.place}, by Laurita le Roux.`);
   const url=`${SITE}/product.html?piece=${encodeURIComponent(piece.id)}`;
   const img=`${SITE}/${piece.large||piece.img}`;
@@ -239,18 +243,16 @@ function describe(piece){
     creator:{'@type':'Person','@id':SITE+'/#laurita',name:'Laurita le Roux'},
     brand:{'@type':'Brand',name:"Where There's Light"},
     isPartOf:{'@type':'CollectionPage',
-      name:amelias?"Amelia's House":'Townscapes',
-      url:`${SITE}/${amelias?'amelias-house':'townscapes'}.html`}
+      name:coll.name, url:`${SITE}/${coll.page}`}
   };
-  if(!amelias && piece.place) ld.locationCreated={'@type':'Place',name:piece.place};
+  if(!amelias && !grasse && piece.place) ld.locationCreated={'@type':'Place',name:piece.place};
   if(piece.year) ld.dateCreated=String(piece.year);
   if(piece.size) ld.size=piece.size;
 
   const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
     {'@type':'ListItem',position:1,name:'Home',item:SITE+'/'},
     {'@type':'ListItem',position:2,
-      name:amelias?"Amelia's House":'Townscapes',
-      item:`${SITE}/${amelias?'amelias-house':'townscapes'}.html`},
+      name:coll.name, item:`${SITE}/${coll.page}`},
     {'@type':'ListItem',position:3,name:piece.title,item:url}
   ]};
 
@@ -272,26 +274,24 @@ withCatalog(()=>{
   describe(piece);
   document.getElementById('crumbHere').textContent=piece.title;
   const crumbCollection=document.getElementById('crumbCollection');
-  if(piece.cat==='amelias'){ crumbCollection.href='amelias-house.html'; crumbCollection.textContent="Amelia's House"; }
-  else{ crumbCollection.href='townscapes.html'; crumbCollection.textContent='Townscapes'; }
+  const coll=collectionOf(piece);
+  crumbCollection.href=coll.page; crumbCollection.textContent=coll.name;
   document.getElementById('pImg').src=piece.large||piece.img;
-  document.getElementById('pImg').alt = piece.cat==='amelias'
-    ? `${piece.title} — miniature interior illustration by Laurita le Roux`
-    : `${piece.title} townscape — hand-drawn town art by Laurita le Roux`;
+  document.getElementById('pImg').alt = coll.alt(piece.title);
   document.getElementById('pTitle').textContent=piece.title;
   document.getElementById('pPlace').textContent=piece.place;
-  document.getElementById('pEyebrow').textContent = piece.cat==='amelias' ? "Amelia's House · miniature interior" : 'Hand-drawn townscape';
+  document.getElementById('pEyebrow').textContent = coll.eyebrow;
   document.getElementById('pBlurb').textContent=piece.blurb;
 
   // build purchase options: the print (when sold online) and the original
   const optsEl=document.getElementById('opts');
   const EDS = [
     ...(piece.printPrice!=null
-      ? [{key:'print', name:'Fine-art print', sub:`Unframed · ${piece.size||''}${piece.printPrice===170?' · excl. shipping':''}`, price:piece.printPrice}]
+      ? [{key:'print', name:'Fine-art print', sub:`Unframed${piece.size?' · '+piece.size:''}${piece.printPrice===170?' · excl. shipping':''}`, price:piece.printPrice}]
       : []),
-    {key:'orig', name: piece.cat==='amelias' ? 'Original illustration' : 'Original artwork', sub:'Unframed · one of a kind', price:piece.original.price}
+    ...(piece.original.status ? [{key:'orig', name: piece.cat==='amelias' ? 'Original illustration' : 'Original artwork', sub:'Unframed · one of a kind', price:piece.original.price}] : [])
   ];
-  const opts=EDS.map(e=>{
+  const opts=EDS.filter(e=>e.price!=null||piece.original.status==='sold').map(e=>{
     const isOrig=e.key==='orig';
     const price=isOrig?piece.original.price:e.price;
     const sold=isOrig&&piece.original.status==='sold';
@@ -316,12 +316,19 @@ withCatalog(()=>{
   // default: first non-sold
   const def=opts.findIndex(o=>!o.sold);
   if(def>=0) select(def);
+  const addBtn=document.getElementById('addBtn');
+  // nothing priced yet: the button becomes an email enquiry instead
+  if(!opts.length){
+    optsEl.innerHTML='<div class="opt"><div class="info"><div class="nm">Price on request</div></div></div>';
+    addBtn.textContent='Enquire';
+    addBtn.onclick=()=>{ location.href=`mailto:info@wherethereslight.co.za?subject=${encodeURIComponent(piece.title+' — '+coll.name)}`; };
+  }
   function addToCart(){
     if(selected==null) return;
     const e=opts[selected];
     Cart.add({id:piece.id,title:piece.title,img:piece.img,edition:e.name,price:e.price,ref:{t:'v',p:piece.id,k:e.key}});
   }
-  document.getElementById('addBtn').onclick=addToCart;
+  if(opts.length) addBtn.onclick=addToCart;
 
   /* Prices are authoritative in the catalogue, so the offers are added once the
      options have been priced rather than described up front. */
@@ -340,10 +347,11 @@ withCatalog(()=>{
   }
 
   // more from collection (exclude current)
-  document.getElementById('moreStrip').innerHTML=CATALOG.filter(p=>p.id!==piece.id).slice(0,4).map(p=>`
+  document.getElementById('moreStrip').innerHTML=CATALOG.filter(p=>p.id!==piece.id)
+    .sort((a,b)=>(b.cat===piece.cat)-(a.cat===piece.cat)).slice(0,4).map(p=>`
     <figure><a href="product.html?piece=${p.id}">
       <div class="mat"><img src="${p.img}" alt="${p.title} — hand-drawn art by Laurita le Roux" loading="lazy"></div>
-      <div class="nm">${p.title}</div><div class="pl2">${p.place}</div>
+      <div class="nm">${p.title}</div><div class="pl2">${p.place||''}</div>
     </a></figure>`).join('');
 });
 </script>

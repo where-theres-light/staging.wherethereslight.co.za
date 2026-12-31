@@ -18,16 +18,17 @@
  *
  *   • townscape   → 'print' (price) + 'orig' (originalPrice / originalStatus)
  *   • miniature   → 'print' (price) + 'orig' (original often sold)
+ *   • grasse      → 'print' (price) + 'orig'; no price at all = price on request
  *   • gift tag    → 'single' (price)            (sets are category tiers)
  *
  *   product fields
  *     id             slug, unique                     (PK)
- *     category       'townscapes' | 'amelias' | 'gifttags'
+ *     category       'townscapes' | 'amelias' | 'grasse' | 'gifttags'
  *     title          display name
  *     place          location line          (artworks; null for gift tags)
  *     year           integer                (artworks; null for gift tags)
  *     size           physical size string   (artworks; null for gift tags)
- *     orientation    'landscape' | 'portrait' (artworks; null for gift tags)
+ *     orientation    'landscape' | 'portrait' | 'square' (artworks; null for gift tags)
  *     range          gift-tag colour range  (gift tags; null for artworks)
  *     blurb          description            (nullable)
  *     image          thumbnail asset path
@@ -40,7 +41,7 @@
  * ========================================================================== */
 
 const DEMO = {
-  version: 4,
+  version: 7,
 
   /* Collection-page metadata. Gift tags also carry set-pricing `tiers`. */
   categories: {
@@ -54,6 +55,11 @@ const DEMO = {
       eyebrow: 'Miniature interiors',
       intro: 'Amelia’s House is a small collection of illustrations. Perfect to fill a small space on your gallery wall, group together as a collection or to add interest to a small space.',
       empty: 'New little rooms are being drawn. Join the studio letter and we’ll tell you the moment Amelia’s House opens its doors.'
+    },
+    grasse: {
+      title: 'Grasse van die Veld',
+      eyebrow: 'A new study in line and grass',
+      intro: 'Pure line, no architecture: the fragile life-force that survives design, given the whole page for once.'
     },
     gifttags: {
       title: 'Gift Tags',
@@ -231,6 +237,152 @@ const DEMO = {
       price: 170, originalPrice: null, originalStatus: 'sold'
     },
 
+    /* ── Grasse van die Veld ──────────────────────────────────────────────── */
+    {
+      id: 'grasse-matthew-6-30', category: 'grasse', title: 'Matthew 6:30',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-matthew-6-30-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-bamboo-2', category: 'grasse', title: 'Bamboo II',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-bamboo-2-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'sold'
+    },
+    {
+      id: 'grasse-bamboo-1', category: 'grasse', title: 'Bamboo I',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-bamboo-1-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'sold'
+    },
+    {
+      id: 'grasse-bamboo-3', category: 'grasse', title: 'Bamboo III',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-bamboo-3-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-pennisetum', category: 'grasse', title: 'Pennisetum Macrourum',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-pennisetum-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-brown-rhodes', category: 'grasse', title: 'Brown Rhodes Grass',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-brown-rhodes-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-eragrostis', category: 'grasse', title: 'Eragrostis Racemosa',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-eragrostis-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-barley', category: 'grasse', title: 'Barley',
+      place: 'Hordeum vulgare', year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-barley-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-sugar-cane', category: 'grasse', title: 'Sugar Cane',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-sugar-cane-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-bunny-tails', category: 'grasse', title: 'Bunny Tails',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-bunny-tails-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-bunny-tails-2', category: 'grasse', title: 'Bunny Tails II',
+      place: 'Lagurus ovatus', year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-bunny-tails-2-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-jobs-tears', category: 'grasse', title: "Job's Tears",
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-jobs-tears-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-boat-thatching', category: 'grasse', title: 'Boat Thatching Grass',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-boat-thatching-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-parkie-gras', category: 'grasse', title: 'Parkie Gras',
+      place: null, year: 2026,
+      size: null, orientation: 'square',
+      image: 'assets/grasse-parkie-gras-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'sold'
+    },
+    {
+      id: 'grasse-after-the-storm', category: 'grasse', title: 'After the Storm',
+      place: null, year: 2026,
+      size: null, orientation: 'landscape',
+      image: 'assets/grasse-after-the-storm-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'available'
+    },
+    {
+      id: 'grasse-avena-sativa', category: 'grasse', title: 'Avena Sativa',
+      place: null, year: 2026,
+      size: null, orientation: 'landscape',
+      image: 'assets/grasse-avena-sativa-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'sold'
+    },
+    {
+      id: 'grasse-tufted-hairgrass', category: 'grasse', title: 'Tufted Hairgrass',
+      place: null, year: 2026,
+      size: null, orientation: 'landscape',
+      image: 'assets/grasse-tufted-hairgrass-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'sold'
+    },
+    {
+      id: 'grasse-cortaderia-selloana', category: 'grasse', title: 'Cortaderia Selloana',
+      place: null, year: 2026,
+      size: null, orientation: 'landscape',
+      image: 'assets/grasse-cortaderia-selloana-small.jpg', imageLarge: null,
+      blurb: null,
+      price: 190, originalPrice: 800, originalStatus: 'sold'
+    },
+
     /* ── Gift tags (designs; sets are priced via categories.gifttags.tiers) ── */
     { id: 'gifttag-roses',    category: 'gifttags', title: 'Rose Garden',    range: 'Monochrome',   image: 'assets/tag-roses.jpg',    price: 15 },
     { id: 'gifttag-dahlias',  category: 'gifttags', title: 'Dahlias',        range: 'Monochrome',   image: 'assets/tag-dahlias.jpg',  price: 15 },
@@ -240,7 +392,7 @@ const DEMO = {
 };
 
 /* Stamp display order (the `sort` column) from array position. The collection
-   grids feature the first item in each category (except Townscapes), so order
+   grids feature the first item in each category (except Townscapes and Grasse), so order
    is significant. */
 DEMO.products.forEach((p, i) => { p.sort = i; });
 
